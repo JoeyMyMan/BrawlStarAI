@@ -9,13 +9,11 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        GameView()
+            .edgesIgnoringSafeArea(.all)
+            .statusBarHidden(true)
+            // 确保所有触摸事件都正确传递，防止SwiftUI手势被截断
+            .gesture(DragGesture(minimumDistance: 0).onChanged { _ in })
     }
 }
 
